@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws three options for the LandinHaus mark next to the current one, with the BuildGuide, health and workflows marks that
+"""Draws three options for the LandinHaus mark next to the current one, with the BuildGuide and workflows marks that
 would follow each, and one preview sheet. Writes options/<option>/ and options/preview.png; the marks in the
 project folders stay as they are until an option is chosen, then the winner moves into generate.py and options/ goes.
 
@@ -30,9 +30,7 @@ def flow():
     a, b = (37, CY - 8), (63, CY + 10)
     return [(f"M{a[0]+7} {a[1]}H{b[0]-7}Q{b[0]} {a[1]} {b[0]} {a[1]+7}V{b[1]-7}", 5.5)], \
            [f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3"/>' for x, y in (a, b)]
-def pulse():
-    return [("".join(f"M{x} {CY-h}V{CY+h}" for x, h in ((38, 6), (50, 14), (62, 9))), 8)], []
-GLYPHS = {"buildguide": page, "health": pulse, "workflows": flow}
+GLYPHS = {"buildguide": page, "workflows": flow}
 
 def ink(strokes, shapes, col):
     return "\n".join([stroke(d, col, w) for d, w in strokes] + shapes)
@@ -78,7 +76,7 @@ def words(parts, x, y, size):
     for i, w in enumerate(parts):
         d, adv = text_path(w, "regular" if i else "bold", size, x, y); out.append(f'<path d="{d}"/>'); x += adv
     return out, x
-TITLE = {"buildguide": ("Build", "Guide"), "health": ("health",), "workflows": ("work", "flows")}
+TITLE = {"buildguide": ("Build", "Guide"), "workflows": ("work", "flows")}
 def lockup(option, name, variant):
     col = "#fff" if variant == "dark" else "#000"
     H = 120; paths = []
@@ -105,7 +103,7 @@ def lockup(option, name, variant):
 def run(*a): subprocess.run(a, check=True)
 PNG = ("magick", "-define", "png:exclude-chunk=date,tIME")
 OPTIONS = {"now": "Now: open door", "a": "A: house with an L", "b": "B: Landin + house as wordmark", "c": "C: solid house, L cut out"}
-NAMES = ("landinhaus", "buildguide", "health", "workflows")
+NAMES = ("landinhaus", "buildguide", "workflows")
 for opt in OPTIONS:
     if opt == "now": continue   # the current files stay in landinhaus/, buildguide/, workflows/
     d = OUT / opt; d.mkdir(parents=True, exist_ok=True)
@@ -120,7 +118,7 @@ for opt in OPTIONS:
         run(*PNG, str(BUILD / "w.png"), "-fuzz", "5%", "-trim", "+repage", "-background", bg, "-gravity", "center", "-extent", "1280x640", "-alpha", "remove", str(d / f"landinhaus-{v}-1280x640.png"))
 
 # preview sheet: per option and scheme one row: the org icon at 16 (also shown 4x with its pixels), 32, 128 and the
-# 1024 avatar (shown at 256), then BuildGuide, health and workflows at 32 and 128, then the org wordmark
+# 1024 avatar (shown at 256), then BuildGuide and workflows at 32 and 128, then the org wordmark
 FONT = ("-font", "Fira-Sans-Book", "-pointsize", "18")
 def png(svg_text, px, path):
     (BUILD / "t.svg").write_text(svg_text); run("rsvg-convert", "-w", str(px), "-h", str(px), "-o", str(path), str(BUILD / "t.svg"))
@@ -134,19 +132,19 @@ for opt, title in OPTIONS.items():
         avatar = (HERE / "landinhaus" / "landinhaus-icon-1024.png") if opt == "now" else (OUT / opt / "landinhaus-icon-1024.png")
         run(*PNG, str(avatar), "-resize", "256x256", str(BUILD / f"{k}-avatar.png"))
         fam = []
-        for name in NAMES[1:]:
+        for name in ("buildguide", "workflows"):
             for px in (32, 128):
                 png(icon(opt, name, fg), px, BUILD / f"{k}-{name}-{px}.png"); fam.append(BUILD / f"{k}-{name}-{px}.png")
         (BUILD / "w.svg").write_text(lockup(opt, "landinhaus", v)); run("rsvg-convert", "-h", "72", "-o", str(BUILD / f"{k}-word.png"), str(BUILD / "w.svg"))
         parts = [BUILD / f"{k}-16.png", BUILD / f"{k}-16x4.png", BUILD / f"{k}-32.png", BUILD / f"{k}-128.png", BUILD / f"{k}-avatar.png", *fam, BUILD / f"{k}-word.png"]
         row = BUILD / f"row-{k}.png"
         run(*PNG, "-background", bg, *map(str, parts), "-gravity", "west", "-splice", "28x0", "+append", "-gravity", "center",
-            "-bordercolor", bg, "-border", "12", "-gravity", "west", "-extent", "2100x284", "-alpha", "remove", str(row))
+            "-bordercolor", bg, "-border", "12", "-gravity", "west", "-extent", "1900x284", "-alpha", "remove", str(row))
         lab = BUILD / f"lab-{k}.png"
-        run(*PNG, "-background", bg, "-fill", fg, *FONT, f"label:{title} ({v})", "-gravity", "west", "-extent", "2100x34", "-splice", "40x0", "-crop", "2100x34+0+0", str(lab))
+        run(*PNG, "-background", bg, "-fill", fg, *FONT, f"label:{title} ({v})", "-gravity", "west", "-extent", "1900x34", "-splice", "40x0", "-crop", "1900x34+0+0", str(lab))
         rows += [str(lab), str(row)]
 head = BUILD / "head.png"
-run(*PNG, "-background", "white", "-fill", "#444", *FONT, "label:org mark: 16 px, 16 px enlarged 4x, 32, 128, 1024 avatar shown at 256  |  BuildGuide, health, workflows 32, 128  |  wordmark",
-    "-gravity", "west", "-extent", "2100x40", "-splice", "40x0", "-crop", "2100x40+0+0", str(head))
+run(*PNG, "-background", "white", "-fill", "#444", *FONT, "label:org mark: 16 px, 16 px enlarged 4x, 32, 128, 1024 avatar shown at 256  |  BuildGuide 32, 128  |  workflows 32, 128  |  wordmark",
+    "-gravity", "west", "-extent", "1900x40", "-splice", "40x0", "-crop", "1900x40+0+0", str(head))
 run(*PNG, str(head), *rows, "-append", str(OUT / "preview.png"))
 print("ok: options/a, options/b, options/c and options/preview.png")

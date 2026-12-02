@@ -15,7 +15,7 @@ Every mark is the same house outline with one glyph inside. The marks are one co
 |---|---|---|
 | <img src="landinhaus/landinhaus-icon-1024.png" width="48" alt=""> | `landinhaus/` | the family: the house with an open door |
 | <img src="buildguide/buildguide-icon-1024.png" width="48" alt=""> | `buildguide/` | a page with a folded corner |
-| <img src="health/health-icon-1024.png" width="48" alt=""> | `health/` | three bars of a beat |
+| <img src="ownpulse/ownpulse-icon-1024.png" width="48" alt=""> | `ownpulse/` | three bars of a beat |
 | <img src="workflows/workflows-icon-1024.png" width="48" alt=""> | `workflows/` | two jobs joined by an edge |
 
 Each folder holds:
@@ -49,4 +49,4 @@ The repository follows the [REUSE](https://reuse.software/) specification: `REUS
 | Files | License |
 |---|---|
 | Docs and the dev container | MIT |
-| Names and logos: the artwork in `landinhaus/`, `buildguide/`, `health/` and `workflows/`, `preview.png`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
+| Names and logos: the artwork in `landinhaus/`, `buildguide/`, `ownpulse/` and `workflows/`, `preview.png`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |

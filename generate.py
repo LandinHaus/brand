@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the LandinHaus, BuildGuide, health and workflows marks.
+"""Builds the LandinHaus, BuildGuide, ownpulse and workflows marks.
 
 Needs python3 with fontTools, the Fira Sans font (fontconfig), rsvg-convert and ImageMagick 7: the dev container in .devcontainer/ pins them.
-Usage: python3 generate.py      writes landinhaus/, buildguide/, health/, workflows/ and preview.png
+Usage: python3 generate.py      writes landinhaus/, buildguide/, ownpulse/, workflows/ and preview.png
 """
 import pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 BUILD = HERE / ".build"; BUILD.mkdir(exist_ok=True)
-NAMES = ("landinhaus", "buildguide", "health", "workflows")
+NAMES = ("landinhaus", "buildguide", "ownpulse", "workflows")
 
 # Every mark is drawn in a 100 x 100 square: the house outline, stroked, with one glyph inside.
 SW = 9                                         # stroke width of the house and of the glyphs' outlines
@@ -39,7 +39,7 @@ def flow(col):
     return stroke(f"M{a[0]+7} {a[1]}H{b[0]-7}Q{b[0]} {a[1]} {b[0]} {a[1]+7}V{b[1]-7}", col, 5.5) + "\n" + boxes
 def mark(name, col):
     if name == "landinhaus": return house(col, door=True)
-    glyph = {"buildguide": page, "health": pulse, "workflows": flow}[name]
+    glyph = {"buildguide": page, "ownpulse": pulse, "workflows": flow}[name]
     return house(col) + "\n" + glyph(col)
 def icon(name, col="#000"):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" color="{col}" role="img" aria-label="{label(name)}">\n'
@@ -65,7 +65,7 @@ def text_path(text, weight, size, x, y):
         px += hm[g][0] * sc
     return " ".join(d), px - x
 ORG = "landinhaus"
-WORDS = {ORG: ("Landin", "Haus"), "buildguide": ("Build", "Guide"), "health": ("health",), "workflows": ("work", "flows")}
+WORDS = {ORG: ("Landin", "Haus"), "buildguide": ("Build", "Guide"), "ownpulse": ("own", "pulse"), "workflows": ("work", "flows")}
 def lines(name):  # (words, size, baseline) per text line; project marks carry the org name small above
     return [(WORDS[name], 46, 82)] if name == ORG else [(WORDS[ORG], 20, 52), (WORDS[name], 43, 100)]
 def label(name): return " ".join("".join(w) for w, *_ in lines(name))
