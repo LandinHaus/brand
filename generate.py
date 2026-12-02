@@ -9,21 +9,21 @@ HERE = pathlib.Path(__file__).resolve().parent
 BUILD = HERE / ".build"; BUILD.mkdir(exist_ok=True)
 NAMES = ("landinhaus", "buildguide", "ownpulse", "workflows")
 
-# Every mark is drawn in a 100 x 100 square: the house outline, stroked, with one glyph inside.
-SW = 9                                         # stroke width of the house and of the glyphs' outlines
+# Every mark is drawn in a 100 x 100 square: a solid house with one glyph cut out of it. A solid shape keeps its
+# area at 16 px (favicon) and in small avatars, where a stroked outline thins to a pixel.
+SW = 9                                         # the house is filled and stroked at this width, which rounds its corners
 L, R, EAVE, APEX, BASE = 13, 87, 47, 11, 89    # house walls, eave height, roof apex, floor
-DOOR_L, DOOR_R, DOOR_TOP = 40, 60, 62          # the family mark's open door: a gap in the floor with a round top
 def stroke(d, col, w=SW):
     return f'<path d="{d}" fill="none" stroke="{col}" stroke-width="{w}" stroke-linecap="round" stroke-linejoin="round"/>'
-def house(col, door=False):
-    if door:   # one line: floor, door jambs and arch, floor, wall, roof, wall
-        r = (DOOR_R - DOOR_L) / 2
-        d = (f"M{DOOR_L} {BASE}V{DOOR_TOP}A{r} {r} 0 0 1 {DOOR_R} {DOOR_TOP}V{BASE}"
-             f"H{R}V{EAVE}L50 {APEX}L{L} {EAVE}V{BASE}Z")
-    else:
-        d = f"M{L} {BASE}H{R}V{EAVE}L50 {APEX}L{L} {EAVE}Z"
-    return stroke(d, col)
+def house(col, glyph, mid):
+    """the house in col with glyph (drawn in black) cut out through a mask; mid keeps mask ids unique per mark"""
+    return (f'<mask id="{mid}" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">\n'
+            f'<rect width="100" height="100" fill="#fff"/>\n{glyph("#000")}\n</mask>\n'
+            f'<path d="M{L} {BASE}H{R}V{EAVE}L50 {APEX}L{L} {EAVE}Z" fill="{col}" stroke="{col}" stroke-width="{SW}" stroke-linejoin="round" mask="url(#{mid})"/>')
 CY = 61                                        # glyph centre: the middle of the room, roof space included
+def initial(col):
+    # the L of Landin (the family mark)
+    return stroke("M41 45V77H61", col, 12)
 def page(col):
     # a page with a folded corner and two text lines (the guide)
     x0, x1, y0, y1, f = 35, 65, CY - 18, CY + 18, 10
@@ -35,12 +35,11 @@ def pulse(col):
 def flow(col):
     # two jobs joined by an edge: a step of a workflow graph
     a, b = (37, CY - 8), (63, CY + 10)
-    boxes = "\n".join(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3"/>' for x, y in (a, b))
+    boxes = "\n".join(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3" fill="{col}"/>' for x, y in (a, b))
     return stroke(f"M{a[0]+7} {a[1]}H{b[0]-7}Q{b[0]} {a[1]} {b[0]} {a[1]+7}V{b[1]-7}", col, 5.5) + "\n" + boxes
 def mark(name, col):
-    if name == "landinhaus": return house(col, door=True)
-    glyph = {"buildguide": page, "ownpulse": pulse, "workflows": flow}[name]
-    return house(col) + "\n" + glyph(col)
+    glyph = {"landinhaus": initial, "buildguide": page, "ownpulse": pulse, "workflows": flow}[name]
+    return house(col, glyph, f"cut-{name}")
 def icon(name, col="#000"):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" color="{col}" role="img" aria-label="{label(name)}">\n'
             f'{mark(name, "currentColor")}\n</svg>\n')
@@ -89,19 +88,21 @@ for name in NAMES:
     (out / f"{name}-icon.svg").write_text(icon(name))
     (out / f"{name}-light.svg").write_text(lockup(name, "light"))
     (out / f"{name}-dark.svg").write_text(lockup(name, "dark"))
-    # avatar: white mark on black, 1024 square
-    (BUILD / "i.svg").write_text(icon(name, "#fff")); run("rsvg-convert", "-w", "760", "-h", "760", "-o", str(BUILD / "i.png"), str(BUILD / "i.svg"))
-    run(*PNG, str(BUILD / "i.png"), "-background", "black", "-gravity", "center", "-extent", "1024x1024", "-alpha", "remove", str(out / f"{name}-icon-1024.png"))
+    # avatar (1024) and favicon (32): white mark on a black square, so it shows on light and dark tabs alike
+    (BUILD / "i.svg").write_text(icon(name, "#fff"))
+    for side, mark_px, file in ((1024, 760, f"{name}-icon-1024.png"), (32, 24, f"{name}-favicon-32.png")):
+        run("rsvg-convert", "-w", str(mark_px), "-h", str(mark_px), "-o", str(BUILD / "i.png"), str(BUILD / "i.svg"))
+        run(*PNG, str(BUILD / "i.png"), "-background", "black", "-gravity", "center", "-extent", f"{side}x{side}", "-alpha", "remove", str(out / file))
     for variant, bg in (("light", "white"), ("dark", "black")):   # wordmark on a background, 1280 x 640; the dark one is the GitHub social preview
         run("rsvg-convert", "-w", "1040", "-o", str(BUILD / "w.png"), str(out / f"{name}-{variant}.svg"))
         run(*PNG, str(BUILD / "w.png"), "-fuzz", "5%", "-trim", "+repage", "-background", bg, "-gravity", "center", "-extent", "1280x640", "-alpha", "remove", str(out / f"{name}-{variant}-1280x640.png"))
 
-# preview sheet: each icon at 32, 64 and 128 px on light and dark, then the light and dark wordmarks
+# preview sheet: each icon at 16, 32, 64 and 128 px on light and dark, then the light and dark wordmarks
 rows = []
 for name in NAMES:
     for variant, fg, bg in (("light", "#000", "white"), ("dark", "#fff", "#121416")):
         (BUILD / "p.svg").write_text(icon(name, fg)); cells = []
-        for px in (32, 64, 128):
+        for px in (16, 32, 64, 128):
             run("rsvg-convert", "-w", str(px), "-h", str(px), "-o", str(BUILD / f"p{px}.png"), str(BUILD / "p.svg"))
             cells.append(str(BUILD / f"p{px}.png"))
         run("rsvg-convert", "-h", "96", "-o", str(BUILD / "pw.png"), str(HERE / name / f"{name}-{variant}.svg"))
