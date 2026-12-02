@@ -1,5 +1,15 @@
 {
   "$schema": "https://cedarloom.github.io/cedarloom/schema/cedarloom.json",
   "schemaVersion": 3,
-  "startLabel": "cl:ready-for-agent"
+  "minPlugin": "0.3.0",
+  "startLabel": "cl:ready-for-agent",
+  "review": {
+    "reviewer": "eikelandin",
+    "soloOwner": true
+  },
+  "merge": {
+    "allowed": true,
+    "requiredChecks": [],
+    "autoMergeMax": "elevated"
+  }
 }
