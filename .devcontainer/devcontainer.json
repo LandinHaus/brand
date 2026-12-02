@@ -1,0 +1,8 @@
+{
+  "name": "LandinHaus brand",
+  "build": { "dockerfile": "Dockerfile", "options": ["--platform=linux/amd64"] },
+  "runArgs": ["--userns=keep-id", "--platform=linux/amd64"],
+  "containerUser": "dev",
+  "remoteUser": "dev",
+  "updateRemoteUserUID": false
+}

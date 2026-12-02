@@ -1,0 +1,19 @@
+version = 1
+
+# Everything else: the docs, the preview sheet and the dev container.
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
+SPDX-License-Identifier = "MIT"
+
+# Logo and icon artwork: no open license (LICENSES/LicenseRef-Brand.txt).
+[[annotations]]
+path = ["landinhaus/**", "buildguide/**", "ownpulse/**", "workflows/**", "preview.png"]
+SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
+SPDX-License-Identifier = "LicenseRef-Brand"
+
+# The logo generator embeds the logo geometry, so it is part of the artwork.
+[[annotations]]
+path = "generate.py"
+SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
+SPDX-License-Identifier = "LicenseRef-Brand"

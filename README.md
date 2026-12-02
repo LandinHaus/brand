@@ -1,0 +1,52 @@
+# LandinHaus brand
+
+Logos and wordmarks of LandinHaus and its projects, with the script that generates them. Use the files here when a site, README or social preview needs a logo.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="landinhaus/landinhaus-dark.svg">
+  <img src="landinhaus/landinhaus-light.svg" width="400" alt="LandinHaus">
+</picture>
+
+## Logos
+
+Every mark is the same house outline with one glyph inside. The marks are one color (`currentColor` in the icon SVGs), so they work on light and dark backgrounds.
+
+| Icon | Folder | Mark |
+|---|---|---|
+| <img src="landinhaus/landinhaus-icon-1024.png" width="48" alt=""> | `landinhaus/` | the family: the house with an open door |
+| <img src="buildguide/buildguide-icon-1024.png" width="48" alt=""> | `buildguide/` | a page with a folded corner |
+| <img src="ownpulse/ownpulse-icon-1024.png" width="48" alt=""> | `ownpulse/` | three bars of a beat |
+| <img src="workflows/workflows-icon-1024.png" width="48" alt=""> | `workflows/` | two jobs joined by an edge |
+
+Each folder holds:
+
+- `<name>-icon.svg`: the mark alone, square, in `currentColor`.
+- `<name>-icon-1024.png`: the white mark on black, for avatars.
+- `<name>-light.svg`, `<name>-dark.svg`: the wordmark for light and dark backgrounds. Project wordmarks carry "LandinHaus" small above the project name.
+- `<name>-light-1280x640.png`, `<name>-dark-1280x640.png`: the wordmark on white and on black; the dark one is the GitHub social preview.
+
+## Preview
+
+Each icon at 32, 64 and 128 px, then its wordmark, on a light and a dark background:
+
+![Preview of every icon and wordmark](preview.png)
+
+## Change a mark
+
+Edit `generate.py` and run it in the dev container (`.devcontainer/`), which pins the font and the render tools so the PNGs come out byte-identical:
+
+```sh
+podman build --platform linux/amd64 -t landinhaus-brand .devcontainer
+podman run --rm --platform linux/amd64 --userns=keep-id -v "$PWD":/w:Z -w /w landinhaus-brand python3 generate.py
+```
+
+Check `preview.png` at 32 px in both schemes, then commit the generated files with the script change.
+
+## License
+
+The repository follows the [REUSE](https://reuse.software/) specification: `REUSE.toml` gives the license of every file and `LICENSES/` holds the texts.
+
+| Files | License |
+|---|---|
+| Docs and the dev container | MIT |
+| Names and logos: the artwork in `landinhaus/`, `buildguide/`, `ownpulse/` and `workflows/`, `preview.png`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
