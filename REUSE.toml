@@ -8,12 +8,12 @@ SPDX-License-Identifier = "MIT"
 
 # Logo and icon artwork: no open license (LICENSES/LicenseRef-Brand.txt).
 [[annotations]]
-path = ["landinhaus/**", "buildguide/**", "ownpulse/**", "workflows/**", "preview.png", "options/**"]
+path = ["landinhaus/**", "buildguide/**", "ownpulse/**", "workflows/**", "preview.png"]
 SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
-# The logo generators embed the logo geometry, so they are part of the artwork.
+# The logo generator embeds the logo geometry, so it is part of the artwork.
 [[annotations]]
-path = ["generate.py", "options.py"]
+path = "generate.py"
 SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
 SPDX-License-Identifier = "LicenseRef-Brand"

@@ -9,11 +9,11 @@ Logos and wordmarks of LandinHaus and its projects, with the script that generat
 
 ## Logos
 
-Every mark is the same house outline with one glyph inside. The marks are one color (`currentColor` in the icon SVGs), so they work on light and dark backgrounds.
+Every mark is the same solid house with one glyph cut out of it, so it stays readable at 16 px. The marks are one color (`currentColor` in the icon SVGs), so they work on light and dark backgrounds.
 
 | Icon | Folder | Mark |
 |---|---|---|
-| <img src="landinhaus/landinhaus-icon-1024.png" width="48" alt=""> | `landinhaus/` | the family: the house with an open door |
+| <img src="landinhaus/landinhaus-icon-1024.png" width="48" alt=""> | `landinhaus/` | the family: the L of Landin |
 | <img src="buildguide/buildguide-icon-1024.png" width="48" alt=""> | `buildguide/` | a page with a folded corner |
 | <img src="ownpulse/ownpulse-icon-1024.png" width="48" alt=""> | `ownpulse/` | three bars of a beat |
 | <img src="workflows/workflows-icon-1024.png" width="48" alt=""> | `workflows/` | two jobs joined by an edge |
@@ -22,12 +22,13 @@ Each folder holds:
 
 - `<name>-icon.svg`: the mark alone, square, in `currentColor`.
 - `<name>-icon-1024.png`: the white mark on black, for avatars.
+- `<name>-favicon-32.png`: the same at 32 px, for a site favicon; browsers that take SVG favicons can use `<name>-icon.svg`.
 - `<name>-light.svg`, `<name>-dark.svg`: the wordmark for light and dark backgrounds. Project wordmarks carry "LandinHaus" small above the project name.
 - `<name>-light-1280x640.png`, `<name>-dark-1280x640.png`: the wordmark on white and on black; the dark one is the GitHub social preview.
 
 ## Preview
 
-Each icon at 32, 64 and 128 px, then its wordmark, on a light and a dark background:
+Each icon at 16, 32, 64 and 128 px, then its wordmark, on a light and a dark background:
 
 ![Preview of every icon and wordmark](preview.png)
 
@@ -40,7 +41,7 @@ podman build --platform linux/amd64 -t landinhaus-brand .devcontainer
 podman run --rm --platform linux/amd64 --userns=keep-id -v "$PWD":/w:Z -w /w landinhaus-brand python3 generate.py
 ```
 
-Check `preview.png` at 32 px in both schemes, then commit the generated files with the script change.
+Check `preview.png` at 16 and 32 px in both schemes, then commit the generated files with the script change.
 
 ## License
 

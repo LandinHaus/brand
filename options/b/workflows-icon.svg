@@ -1,6 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" color="#000" role="img" aria-label="workflows">
-<path d="M13 89H87V47L50 11L13 47Z" fill="none" stroke="currentColor" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M44 53H56Q63 53 63 60V64" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="30" y="46" width="14" height="14" rx="3"/>
-<rect x="56" y="64" width="14" height="14" rx="3"/>
-</svg>
