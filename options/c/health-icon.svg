@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" color="#000" role="img" aria-label="health">
+<mask id="m-c-health" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/>
+<path d="M38 55V67M50 47V75M62 52V70" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</mask>
+<path d="M13 89H87V47L50 11L13 47Z" stroke="currentColor" stroke-width="9" stroke-linejoin="round" mask="url(#m-c-health)"/>
+</svg>

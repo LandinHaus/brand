@@ -8,7 +8,7 @@ SPDX-License-Identifier = "MIT"
 
 # Logo and icon artwork: no open license (LICENSES/LicenseRef-Brand.txt).
 [[annotations]]
-path = ["landinhaus/**", "buildguide/**", "ownpulse/**", "workflows/**", "preview.png", "options/**"]
+path = ["landinhaus/**", "buildguide/**", "health/**", "workflows/**", "preview.png", "options/**"]
 SPDX-FileCopyrightText = "2026 the LandinHaus contributors"
 SPDX-License-Identifier = "LicenseRef-Brand"
 
