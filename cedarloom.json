@@ -9,7 +9,7 @@
   },
   "merge": {
     "allowed": true,
-    "requiredChecks": [],
+    "requiredChecks": ["check"],
     "autoMergeMax": "elevated"
   }
 }
