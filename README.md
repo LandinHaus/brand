@@ -34,7 +34,7 @@ Each icon at 16, 32, 64 and 128 px, then its wordmark, on a light and a dark bac
 
 ## Change a mark
 
-Edit `generate.py` and run it in the dev container (`.devcontainer/`), which pins the font and the render tools so the PNGs come out byte-identical:
+Edit `generate.py` and run it in the dev container (`.devcontainer/`), which pins the font and the render tools so the PNG files come out byte-identical:
 
 ```sh
 podman build --platform linux/amd64 -t landinhaus-brand .devcontainer
