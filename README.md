@@ -15,7 +15,6 @@ Every mark is the same solid house with one glyph cut out of it, so it stays rea
 |---|---|---|
 | <img src="landinhaus/landinhaus-icon-1024.png" width="48" alt=""> | `landinhaus/` | the family: the L of Landin |
 | <img src="buildguide/buildguide-icon-1024.png" width="48" alt=""> | `buildguide/` | a page with a folded corner |
-| <img src="ownpulse/ownpulse-icon-1024.png" width="48" alt=""> | `ownpulse/` | three bars of a beat |
 | <img src="workflows/workflows-icon-1024.png" width="48" alt=""> | `workflows/` | two jobs joined by an edge |
 
 Each folder holds:
@@ -50,4 +49,4 @@ The repository follows the [REUSE](https://reuse.software/) specification: `REUS
 | Files | License |
 |---|---|
 | Docs and the dev container | MIT |
-| Names and logos: the artwork in `landinhaus/`, `buildguide/`, `ownpulse/` and `workflows/`, `preview.png`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |
+| Names and logos: the artwork in `landinhaus/`, `buildguide/` and `workflows/`, `preview.png`, and `generate.py`, which embeds the logo geometry | no open license: `LicenseRef-Brand` lets you show the unmodified logo to refer to the project |

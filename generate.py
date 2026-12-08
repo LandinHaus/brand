@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the LandinHaus, BuildGuide, ownpulse and workflows marks.
+"""Builds the LandinHaus, BuildGuide and workflows marks.
 
 Needs python3 with fontTools, the Fira Sans font (fontconfig), rsvg-convert and ImageMagick 7: the dev container in .devcontainer/ pins them.
-Usage: python3 generate.py      writes landinhaus/, buildguide/, ownpulse/, workflows/ and preview.png
+Usage: python3 generate.py      writes landinhaus/, buildguide/, workflows/ and preview.png
 """
 import pathlib, subprocess
 HERE = pathlib.Path(__file__).resolve().parent
 BUILD = HERE / ".build"; BUILD.mkdir(exist_ok=True)
-NAMES = ("landinhaus", "buildguide", "ownpulse", "workflows")
+NAMES = ("landinhaus", "buildguide", "workflows")
 
 # Every mark is drawn in a 100 x 100 square: a solid house with one glyph cut out of it. A solid shape keeps its
 # area at 16 px (favicon) and in small avatars, where a stroked outline thins to a pixel.
@@ -29,16 +29,13 @@ def page(col):
     x0, x1, y0, y1, f = 35, 65, CY - 18, CY + 18, 10
     return (stroke(f"M{x0} {y0}H{x1-f}L{x1} {y0+f}V{y1}H{x0}Z", col, 6) + "\n"
             + stroke(f"M44 {CY+2}H56M44 {CY+10}H56", col, 5))
-def pulse(col):
-    # three bars of a beat, centred on one line: a rhythm, not a medical sign (no cross, no ECG trace)
-    return stroke("".join(f"M{x} {CY-h}V{CY+h}" for x, h in ((38, 6), (50, 14), (62, 9))), col, 8)
 def flow(col):
     # two jobs joined by an edge: a step of a workflow graph
     a, b = (37, CY - 8), (63, CY + 10)
     boxes = "\n".join(f'<rect x="{x-7}" y="{y-7}" width="14" height="14" rx="3" fill="{col}"/>' for x, y in (a, b))
     return stroke(f"M{a[0]+7} {a[1]}H{b[0]-7}Q{b[0]} {a[1]} {b[0]} {a[1]+7}V{b[1]-7}", col, 5.5) + "\n" + boxes
 def mark(name, col):
-    glyph = {"landinhaus": initial, "buildguide": page, "ownpulse": pulse, "workflows": flow}[name]
+    glyph = {"landinhaus": initial, "buildguide": page, "workflows": flow}[name]
     return house(col, glyph, f"cut-{name}")
 def icon(name, col="#000"):
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="currentColor" color="{col}" role="img" aria-label="{label(name)}">\n'
@@ -64,7 +61,7 @@ def text_path(text, weight, size, x, y):
         px += hm[g][0] * sc
     return " ".join(d), px - x
 ORG = "landinhaus"
-WORDS = {ORG: ("Landin", "Haus"), "buildguide": ("Build", "Guide"), "ownpulse": ("own", "pulse"), "workflows": ("work", "flows")}
+WORDS = {ORG: ("Landin", "Haus"), "buildguide": ("Build", "Guide"), "workflows": ("work", "flows")}
 def lines(name):  # (words, size, baseline) per text line; project marks carry the org name small above
     return [(WORDS[name], 46, 82)] if name == ORG else [(WORDS[ORG], 20, 52), (WORDS[name], 43, 100)]
 def label(name): return " ".join("".join(w) for w, *_ in lines(name))
