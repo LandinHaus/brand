@@ -1,10 +1,12 @@
 # LandinHaus brand
 
-Logos and wordmarks of LandinHaus and its projects, with the script that generates them. A site installs them as the package `@landinhaus/brand`, pinned to a release tag:
+Logos and wordmarks of LandinHaus and its projects, with the script that generates them. A site installs them as the npm package `@landinhaus/brand` at an exact version, with npm or pnpm alike:
 
 ```sh
-npm install --save-exact github:LandinHaus/brand#v<version>
+npm install --save-exact @landinhaus/brand@<version>
 ```
+
+Each release publishes that version to npm with provenance (`.github/workflows/release.yml`). The owner publishes the package's first version by hand, from a clone of its release tag: `npm publish --access public --provenance=false`, since provenance comes only from CI. Until then the job skips the package with a warning.
 
 It exports each logo folder, as in `@landinhaus/brand/buildguide/buildguide-light.svg`. A README or social preview links the file on `main`.
 
