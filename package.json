@@ -1,0 +1,22 @@
+{
+  "name": "@landinhaus/brand",
+  "version": "0.0.0",
+  "private": true,
+  "description": "The LandinHaus logos and wordmarks, installed from a release tag.",
+  "license": "MIT AND LicenseRef-Brand",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LandinHaus/brand.git"
+  },
+  "files": [
+    "landinhaus/",
+    "buildguide/",
+    "workflows/",
+    "LICENSES/"
+  ],
+  "exports": {
+    "./landinhaus/*": "./landinhaus/*",
+    "./buildguide/*": "./buildguide/*",
+    "./workflows/*": "./workflows/*"
+  }
+}

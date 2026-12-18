@@ -1,6 +1,12 @@
 # LandinHaus brand
 
-Logos and wordmarks of LandinHaus and its projects, with the script that generates them. Use the files here when a site, README or social preview needs a logo.
+Logos and wordmarks of LandinHaus and its projects, with the script that generates them. A site installs them as the package `@landinhaus/brand`, pinned to a release tag:
+
+```sh
+npm install --save-exact github:LandinHaus/brand#v<version>
+```
+
+It exports each logo folder, as in `@landinhaus/brand/buildguide/buildguide-light.svg`. A README or social preview links the file on `main`.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="landinhaus/landinhaus-dark.svg">
