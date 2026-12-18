@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/LandinHaus/brand/compare/v1.0.0...v1.1.0) (2026-12-18)
+
+
+### Features
+
+* publish @landinhaus/brand to npm with provenance ([#14](https://github.com/LandinHaus/brand/issues/14)) ([a6a35f8](https://github.com/LandinHaus/brand/commit/a6a35f8dd9f069b77d7917ac914103be540da79d))
+
 ## 1.0.0 (2026-12-18)
 
 
