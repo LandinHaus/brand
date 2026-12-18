@@ -1,6 +1,6 @@
 {
   "name": "@landinhaus/brand",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "The LandinHaus logos and wordmarks, installed from a release tag.",
   "license": "MIT AND LicenseRef-Brand",
