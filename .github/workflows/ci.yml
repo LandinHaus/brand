@@ -1,7 +1,5 @@
 name: CI
 
-# From templates/ci.yml of LandinHaus/workflows. No CodeQL job: the repository holds images, Markdown and one
-# generator script, and `check` needs only the gates.
 on:
   push:
     branches: [main]
@@ -9,7 +7,7 @@ on:
     types: [opened, edited, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: '37 5 * * 1' # Monday 05:37, zizmor on unchanged code
+    - cron: '37 5 * * 1' # Monday 05:37, CodeQL and zizmor on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
@@ -19,6 +17,11 @@ jobs:
   gates:
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@ed1afb4262d32273390590bcf0fe219ada54f5ec # v0.1.0
+  codeql:
+    permissions: { security-events: write, contents: read, actions: read }
+    uses: LandinHaus/workflows/.github/workflows/codeql.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
+    with:
+      languages: '["actions"]'
   check:
     if: always()
     needs: [gates]
