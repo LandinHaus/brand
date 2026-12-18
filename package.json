@@ -1,12 +1,15 @@
 {
   "name": "@landinhaus/brand",
   "version": "1.0.0",
-  "private": true,
-  "description": "The LandinHaus logos and wordmarks, installed from a release tag.",
+  "description": "The LandinHaus logos and wordmarks.",
   "license": "MIT AND LicenseRef-Brand",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/LandinHaus/brand.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   },
   "files": [
     "landinhaus/",
