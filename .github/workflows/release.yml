@@ -35,7 +35,7 @@ jobs:
     needs: release-please
     if: ${{ needs.release-please.outputs.released == 'true' }}
     permissions: { contents: read, id-token: write }
-    uses: LandinHaus/workflows/.github/workflows/publish-npm.yml@df80ec4a01f3c27fba98f35af7b906a6de850201 # v0.13.3
+    uses: LandinHaus/workflows/.github/workflows/publish-npm.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
     with:
       tag: ${{ needs.release-please.outputs.tag }}
       environment: npm
