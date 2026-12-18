@@ -1,0 +1,19 @@
+# Pins of LandinHaus/workflows get their own group, so pin-auto-merge.yml merges them alone.
+# A 3-day cooldown lets a broken or malicious release be pulled first. The fixed commit prefix gives every update the
+# title chore(deps) or chore(deps-dev), which the pr-title gate accepts and release-please leaves out of the release
+# notes, without Dependabot guessing the style from history.
+# Each group takes minor and patch updates only: a major opens its own pull request per dependency, so it gets its own
+# review and a failing major does not hold back the patches, unless five version-update pull requests of the entry are
+# open: GitHub's default limit then holds back new ones, the group included, until one is merged or closed.
+# Security updates are grouped the same way, in the *-security groups.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 3 }
+    commit-message: { prefix: chore, include: scope }
+    groups:
+      workflows: { patterns: ['LandinHaus/workflows*'], update-types: [minor, patch] }
+      actions: { patterns: ['*'], update-types: [minor, patch] }
+      actions-security: { applies-to: security-updates, patterns: ['*'], update-types: [minor, patch] }
