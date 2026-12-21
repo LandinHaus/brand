@@ -1,13 +1,14 @@
 name: CI
 
 on:
+  # CodeQL only: the merge queue has tested the merged tree.
   push:
     branches: [main]
   pull_request:
     types: [opened, reopened, synchronize]
   merge_group:
   schedule:
-    - cron: '37 5 * * 1' # Monday 05:37, CodeQL and zizmor on unchanged code
+    - cron: '23 2 * * 1' # Monday 02:23, CodeQL and zizmor on unchanged code
       timezone: Europe/Berlin
 permissions: {}
 concurrency:
@@ -15,6 +16,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   gates:
+    if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
     uses: LandinHaus/workflows/.github/workflows/gates.yml@26a015fdbdebcbe478a0db3e9e61f849138b4617 # v0.14.0
   codeql:
@@ -23,7 +25,7 @@ jobs:
     with:
       languages: '["actions", "python"]'
   check:
-    if: always()
+    if: ${{ always() && github.event_name != 'push' }}
     needs: [gates]
     runs-on: ubuntu-latest
     timeout-minutes: 5
