@@ -18,7 +18,7 @@ jobs:
   gates:
     if: ${{ github.event_name != 'push' }}
     permissions: { contents: read, pull-requests: read }
-    uses: LandinHaus/workflows/.github/workflows/gates.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/gates.yml@c4277a6ce2d13319b05d26ec2d33722020e416d9 # v0.20.1
   # A trial: CodeQL for every language on one runner, in place of codeql.yml of LandinHaus/workflows, which takes one
   # runner per language. The job is named `analyze` and each language uploads under its own category, as there, so the
   # results continue the ones on main.
@@ -60,6 +60,6 @@ jobs:
     needs: [check, analyze]
     if: ${{ !cancelled() && github.event_name == 'schedule' }}
     permissions: { issues: write }
-    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@54adaf0502e1f8dc2228813b2672b05fba7ab2d7 # v0.17.0
+    uses: LandinHaus/workflows/.github/workflows/failure-issue.yml@c4277a6ce2d13319b05d26ec2d33722020e416d9 # v0.20.1
     with:
       failed: ${{ contains(needs.*.result, 'failure') }}
